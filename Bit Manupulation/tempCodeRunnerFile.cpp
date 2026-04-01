@@ -1,0 +1,1 @@
+cout << "Single number is: " << result << endl;  // print it

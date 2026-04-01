@@ -1,0 +1,62 @@
+// Time Complexity -----> 0{n^2}
+
+
+#include <iostream>
+using namespace std;
+
+int diagonalsum(int mat[][3], int n)
+
+// {
+//     int sum = 0;
+                    // Time Complexity ----> 0(n^2)
+//     for(int i=0; i<n; i++){ //rows
+//         for(int j=0; j<n; j++){ //column
+//             if(i==j) {
+//                 sum += mat[i][j];
+//             } else if( j == n-i-1) {
+//                 sum += mat[i][j];
+//             }
+
+//         }
+//     }
+//     cout<< "sum = "<<sum<<endl;
+// }
+
+
+
+// Time Complexity  ----> O(n)
+{
+    int sum=0;
+    for(int i=0; i<n; i++){
+
+        sum += mat[i][i];    //pd
+        if ( i != n - i - 1) {
+            sum += mat[i][n-i-1];   //sd
+        }
+}
+cout<<"sum ==> "<<sum<<endl;
+
+}
+
+
+int main(){
+
+    int matrix[4][4] = {{1,2,3,4},
+                        {5,6,7,8},
+                        {9,10,11,12},
+                        {13,14,15,16}};
+
+                        
+// diagonalsum(matrix, 4);
+
+int matrix2[3][3] = {{1,2,3},
+                     {4,5,6},
+                    {7,8,9}};
+
+
+diagonalsum(matrix2, 3);
+
+
+ return 0;
+
+}
